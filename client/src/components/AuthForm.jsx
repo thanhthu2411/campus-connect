@@ -39,9 +39,10 @@ export default function AuthForm({ mode }) {
         <label>Email<input name="email" type="email" value={form.email} onChange={updateField} required autoComplete="email" /></label>
         <label>Password<input name="password" type="password" value={form.password} onChange={updateField} minLength="8" required autoComplete={isRegister ? 'new-password' : 'current-password'} /></label>
         {error && <p className="form-error" role="alert">{error}</p>}
-        <button type="submit" disabled={submitting}>{submitting ? 'Please wait…' : isRegister ? 'Register' : 'Log in'}</button>
+        <button type="submit" disabled={submitting}>{submitting ? 'Please wait...' : isRegister ? 'Register' : 'Log in'}</button>
       </form>
       <p>{isRegister ? 'Already have an account?' : 'New to Campus Connect?'} <Link to={isRegister ? '/login' : '/register'}>{isRegister ? 'Log in' : 'Register'}</Link></p>
     </main>
   );
 }
+

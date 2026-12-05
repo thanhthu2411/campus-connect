@@ -38,12 +38,12 @@ export default function EventDetailPage() {
     }
   }
 
-  if (state.loading) return <p className="status-message">Loading activity…</p>;
-  if (state.error && !event) return <main className="content-shell"><p className="form-error">{state.error}</p><Link to="/">Back to Home</Link></main>;
+  if (state.loading) return <p className="status-message">Loading activity...</p>;
+  if (state.error && !event) return <main className="content-shell"><p className="form-error" role="alert">{state.error}</p><Link to="/">Back to Home</Link></main>;
 
   return (
     <main className="content-shell">
-      <Link to="/">← Back to Home</Link>
+      <Link to="/">&lt;- Back to Home</Link>
       <article className="event-detail">
         <p className="event-date">{formatDate(event.startsAt)}</p>
         <h1>{event.title}</h1>
@@ -59,3 +59,4 @@ export default function EventDetailPage() {
     </main>
   );
 }
+

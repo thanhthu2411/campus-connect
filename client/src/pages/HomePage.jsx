@@ -34,11 +34,11 @@ export default function HomePage() {
   return (
     <main className="content-shell">
       <header className="page-header">
-        <div><p className="eyebrow">Campus Connect</p><h1>Upcoming activities</h1></div>
-        <Link to="/my-activities">My activities</Link>
+        <div className="page-header-main"><p className="eyebrow">Campus Connect</p><h1>Upcoming activities</h1></div>
+        <nav className="page-nav" aria-label="Main navigation"><Link to="/my-activities">My activities</Link></nav>
         <div className="header-actions"><span>Hi, {user.name}</span><button type="button" onClick={signOut}>Log out</button></div>
       </header>
-      {state.loading && <p className="status-message">Loading activities…</p>}
+      {state.loading && <p className="status-message">Loading activities...</p>}
       {state.error && <p className="form-error" role="alert">{state.error}</p>}
       {!state.loading && !state.error && events.length === 0 && <p className="empty-message">There are no upcoming activities yet.</p>}
       <section className="event-grid" aria-label="Upcoming activities">

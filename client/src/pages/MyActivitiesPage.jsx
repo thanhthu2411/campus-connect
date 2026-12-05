@@ -43,12 +43,13 @@ export default function MyActivitiesPage() {
   return (
     <main className="content-shell">
       <header className="page-header">
-        <div><p className="eyebrow">Campus Connect</p><h1>My activities</h1></div>
+        <div className="page-header-main"><p className="eyebrow">Campus Connect</p><h1>My activities</h1></div>
         <Link to="/">Back to Home</Link>
       </header>
-      {state.loading && <p className="status-message">Loading your activities…</p>}
+      {state.loading && <p className="status-message">Loading your activities...</p>}
       {state.error && <p className="form-error" role="alert">{state.error}</p>}
-      {!state.loading && <><ActivityGroup title="Upcoming" events={upcoming} onChange={leave} /><ActivityGroup title="Past" events={past} onChange={leave} /></>}
+      {!state.loading && !state.error && <><ActivityGroup title="Upcoming" events={upcoming} onChange={leave} /><ActivityGroup title="Past" events={past} onChange={leave} /></>}
     </main>
   );
 }
+
