@@ -19,6 +19,7 @@ beforeAll(async () => {
 
 beforeEach(async () => {
   await getDatabase().collection('users').deleteMany({});
+  await getDatabase().collection('events').deleteMany({});
 });
 
 afterAll(async () => {
@@ -68,5 +69,52 @@ describe('authentication API', () => {
     const response = await request(app).get('/api/auth/me');
     expect(response.status).toBe(401);
     expect(response.body).toEqual({ error: 'Authentication required' });
+  });
+});
+
+describe('events API', () => {
+  it('shows public event details without attendee identities', async () => {
+    const result = await getDatabase().collection('events').insertOne({
+      title: 'Conversation Café', description: 'Practice English together.', location: 'Global Center',
+      startsAt: new Date(Date.now() + 86400000), attendees: [],
+    });
+
+    const response = await request(app).get(`/api/events/${result.insertedId}`);
+    expect(response.status).toBe(200);
+    expect(response.body.event.attendeesCount).toBe(0);
+    expect(response.body.event.attendees).toBeUndefined();
+  });
+
+  it('requires login, prevents duplicate joins, and allows leaving', async () => {
+    const result = await getDatabase().collection('events').insertOne({
+      title: 'Board Games', description: 'Games and snacks.', location: 'Lounge',
+      startsAt: new Date(Date.now() + 86400000), attendees: [],
+    });
+    const id = result.insertedId.toString();
+    expect((await request(app).post(`/api/events/${id}/join`)).status).toBe(401);
+
+    const agent = request.agent(app);
+    await agent.post('/api/auth/register').send({ name: 'Mina', email: 'mina-events@example.com', password: 'password123' });
+    const joined = await agent.post(`/api/events/${id}/join`);
+    expect(joined.status).toBe(200);
+    expect(joined.body.event).toMatchObject({ attendeesCount: 1, joined: true });
+
+    expect((await agent.post(`/api/events/${id}/join`)).status).toBe(409);
+    const left = await agent.delete(`/api/events/${id}/join`);
+    expect(left.status).toBe(200);
+    expect(left.body.event).toMatchObject({ attendeesCount: 0, joined: false });
+  });
+
+  it('does not allow joining a past event', async () => {
+    const result = await getDatabase().collection('events').insertOne({
+      title: 'Past Event', description: 'Already finished.', location: 'Old Hall',
+      startsAt: new Date(Date.now() - 86400000), attendees: [],
+    });
+    const agent = request.agent(app);
+    await agent.post('/api/auth/register').send({ name: 'Mina', email: 'mina-past@example.com', password: 'password123' });
+
+    const response = await agent.post(`/api/events/${result.insertedId}/join`);
+    expect(response.status).toBe(400);
+    expect(response.body).toEqual({ error: 'You cannot join a past activity' });
   });
 });
