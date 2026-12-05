@@ -64,3 +64,13 @@ export async function leaveEvent(request, response) {
   const updatedEvent = await events.findOne({ _id: eventId });
   return response.json({ event: eventResponse(updatedEvent, request.userId) });
 }
+
+export async function listMyEvents(request, response) {
+  if (!ObjectId.isValid(request.userId)) return response.status(401).json({ error: 'Authentication required' });
+
+  const events = await getDatabase().collection('events').find({
+    attendees: new ObjectId(request.userId),
+  }).sort({ startsAt: 1 }).toArray();
+
+  return response.json({ events: events.map((event) => eventResponse(event, request.userId)) });
+}

@@ -99,6 +99,11 @@ describe('events API', () => {
     expect(joined.status).toBe(200);
     expect(joined.body.event).toMatchObject({ attendeesCount: 1, joined: true });
 
+    const mine = await agent.get('/api/me/events');
+    expect(mine.status).toBe(200);
+    expect(mine.body.events).toHaveLength(1);
+    expect(mine.body.events[0].id).toBe(id);
+
     expect((await agent.post(`/api/events/${id}/join`)).status).toBe(409);
     const left = await agent.delete(`/api/events/${id}/join`);
     expect(left.status).toBe(200);
