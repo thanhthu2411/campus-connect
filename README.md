@@ -60,6 +60,8 @@ npm run seed    # add the sample activities safely
 
 The API tests use `mongodb-memory-server`. Its first run may download a MongoDB test binary before the tests begin.
 
+For production, run `npm run build` before starting the server. Express serves the generated React files from `client/dist`, including direct links to activity pages.
+
 ## Main routes
 
 - `/register` - create an account
