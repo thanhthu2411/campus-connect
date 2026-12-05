@@ -20,9 +20,10 @@ function setAuthCookie(response, userId) {
 }
 
 function validateCredentials(body) {
-  const name = typeof body.name === 'string' ? body.name.trim() : '';
-  const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
-  const password = typeof body.password === 'string' ? body.password : '';
+  const input = body && typeof body === 'object' ? body : {};
+  const name = typeof input.name === 'string' ? input.name.trim() : '';
+  const email = typeof input.email === 'string' ? input.email.trim().toLowerCase() : '';
+  const password = typeof input.password === 'string' ? input.password : '';
 
   if (!name || !email || !password) return { error: 'Name, email, and password are required' };
   if (!email.includes('@') || email.length > 254) return { error: 'Enter a valid email address' };
@@ -60,8 +61,9 @@ export async function register(request, response) {
 }
 
 export async function login(request, response) {
-  const email = typeof request.body.email === 'string' ? request.body.email.trim().toLowerCase() : '';
-  const password = typeof request.body.password === 'string' ? request.body.password : '';
+  const input = request.body && typeof request.body === 'object' ? request.body : {};
+  const email = typeof input.email === 'string' ? input.email.trim().toLowerCase() : '';
+  const password = typeof input.password === 'string' ? input.password : '';
   if (!email || !password) return response.status(400).json({ error: 'Email and password are required' });
 
   const user = await getDatabase().collection('users').findOne({ email });
