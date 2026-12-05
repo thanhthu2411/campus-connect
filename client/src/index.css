@@ -78,12 +78,16 @@ button:disabled { cursor: wait; opacity: 0.65; }
 .event-date { margin: 0; color: #277c82; font-size: 0.9rem; font-weight: 700; }
 .event-description { color: #526b80; line-height: 1.5; }
 .event-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: #526b80; }
+.event-card-actions, .detail-actions { display: flex; align-items: center; gap: 0.5rem; }
 .event-card-footer button { padding: 0.55rem 0.9rem; }
+.secondary-button { border: 1px solid #277c82; color: #277c82; background: transparent; }
 .event-detail { max-width: 48rem; margin-top: 3rem; padding: clamp(1.25rem, 5vw, 3rem); border-radius: 1rem; background: white; box-shadow: 0 0.5rem 1.5rem rgb(23 50 77 / 6%); }
 .event-detail h1 { margin: 0.5rem 0; font-size: clamp(2rem, 7vw, 4rem); }
 .event-location { color: #526b80; font-weight: 700; }
 .event-full-description { color: #526b80; font-size: 1.1rem; line-height: 1.7; }
 .empty-message { padding: 3rem 1rem; border: 1px dashed #b8cbd8; border-radius: 1rem; text-align: center; }
+.activity-group { margin-top: 2.5rem; }
+.activity-group h2 { font-size: 1.6rem; }
 
 @media (max-width: 35rem) {
   .page-header { align-items: flex-start; flex-direction: column; }

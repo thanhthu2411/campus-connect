@@ -23,4 +23,5 @@ export const eventsApi = {
   get: (id) => request(`/api/events/${id}`),
   join: (id) => request(`/api/events/${id}/join`, { method: 'POST' }),
   leave: (id) => request(`/api/events/${id}/join`, { method: 'DELETE' }),
+  mine: () => request('/api/me/events'),
 };
