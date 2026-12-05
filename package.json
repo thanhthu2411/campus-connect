@@ -1,0 +1,19 @@
+{
+  "name": "campus-connect",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "node node_modules/concurrently/dist/bin/concurrently.js \"node --watch server/src/index.js\" \"node node_modules/vite/bin/vite.js --config client/vite.config.js\"",
+    "test": "node node_modules/vitest/vitest.mjs run server/tests",
+    "build": "node node_modules/vite/bin/vite.js build --config client/vite.config.js",
+    "seed": "node server/src/seed.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
