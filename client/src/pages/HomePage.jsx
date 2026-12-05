@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { eventsApi } from '../api/client.js';
 import EventCard from '../components/EventCard.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -35,6 +35,7 @@ export default function HomePage() {
     <main className="content-shell">
       <header className="page-header">
         <div><p className="eyebrow">Campus Connect</p><h1>Upcoming activities</h1></div>
+        <Link to="/my-activities">My activities</Link>
         <div className="header-actions"><span>Hi, {user.name}</span><button type="button" onClick={signOut}>Log out</button></div>
       </header>
       {state.loading && <p className="status-message">Loading activities…</p>}

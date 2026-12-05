@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { eventsApi } from '../api/client.js';
+import CopyLinkButton from '../components/CopyLinkButton.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 
 function formatDate(value) {
@@ -50,7 +51,10 @@ export default function EventDetailPage() {
         <p className="event-full-description">{event.description}</p>
         <p>{event.attendeesCount} going</p>
         {state.error && <p className="form-error" role="alert">{state.error}</p>}
-        <button type="button" onClick={toggleJoin}>{event.joined ? 'Leave activity' : 'Join activity'}</button>
+        <div className="detail-actions">
+          <CopyLinkButton eventId={event.id} />
+          <button type="button" onClick={toggleJoin}>{event.joined ? 'Leave activity' : 'Join activity'}</button>
+        </div>
       </article>
     </main>
   );
