@@ -17,3 +17,10 @@ export const authApi = {
   logout: () => request('/api/auth/logout', { method: 'POST' }),
   me: () => request('/api/auth/me'),
 };
+
+export const eventsApi = {
+  list: () => request('/api/events'),
+  get: (id) => request(`/api/events/${id}`),
+  join: (id) => request(`/api/events/${id}/join`, { method: 'POST' }),
+  leave: (id) => request(`/api/events/${id}/join`, { method: 'DELETE' }),
+};
