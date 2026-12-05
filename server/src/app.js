@@ -18,5 +18,14 @@ export function createApp() {
   app.use('/api/events', eventRoutes);
   app.use('/api/me', meRoutes);
 
+  app.use((_request, response) => {
+    response.status(404).json({ error: 'Not found' });
+  });
+
+  app.use((error, _request, response, _next) => {
+    console.error(error);
+    response.status(500).json({ error: 'Internal server error' });
+  });
+
   return app;
 }
